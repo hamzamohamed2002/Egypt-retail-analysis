@@ -1,0 +1,111 @@
+﻿product_id,product_name,category,brand,unit_cost_egp,list_price_egp
+1001,Fresh Home 1001,Home Appliances,Fresh,3406.19,4070.0
+1002,Zanussi Home 1002,Home Appliances,Zanussi,11699.17,14260.0
+1003,Zanussi Home 1003,Home Appliances,Zanussi,8014.26,8920.0
+1004,Zanussi Home 1004,Home Appliances,Zanussi,5864.82,6850.0
+1005,Zanussi Home 1005,Home Appliances,Zanussi,5758.95,6570.0
+1006,Sharp Home 1006,Home Appliances,Sharp,18218.41,21490.0
+1007,Unionaire Home 1007,Home Appliances,Unionaire,25358.43,29350.0
+1008,Toshiba El Araby Home 1008,Home Appliances,Toshiba El Araby,3219.93,4050.0
+1009,Sharp Home 1009,Home Appliances,Sharp,11879.58,14770.0
+1010,Sharp Home 1010,Home Appliances,Sharp,4833.85,5630.0
+1011,Tornado Home 1011,Home Appliances,Tornado,27311.03,34730.0
+1012,Sharp Home 1012,Home Appliances,Sharp,25908.49,30550.0
+1013,Fresh Home 1013,Home Appliances,Fresh,,14110.0
+1014,Toshiba El Araby Home 1014,Home Appliances,Toshiba El Araby,15831.56,19390.0
+1015,Fresh Home 1015,Home Appliances,Fresh,8761.39,10160.0
+1016,Toshiba El Araby Home 1016,Home Appliances,Toshiba El Araby,19304.17,23660.0
+1017,Sharp Home 1017,Home Appliances,Sharp,7391.37,8470.0
+1018,Zanussi Home 1018,Home Appliances,Zanussi,5223.19,6290.0
+1019,Fresh Home 1019,home appliances,Fresh,4676.18,5330.0
+1020,Tornado Home 1020,home appliances,Tornado,3862.26,4630.0
+1021,Infinix Mobiles 1021,Mobiles & Tablets,Infinix,17146.46,19390.0
+1022,Xiaomi Mobiles 1022,Mobiles & Tablets,Xiaomi,8773.9,9760.0
+1023,Xiaomi Mobiles 1023,Mobiles & Tablets,Xiaomi,10165.35,11140.0
+1024,Infinix Mobiles 1024,Mobiles & Tablets,Infinix,11815.94,13680.0
+1025,Apple Mobiles 1025,Mobiles & Tablets,Apple,11110.47,12770.0
+1026,Realme Mobiles 1026,Mobiles & Tablets,Realme,21059.8,22510.0
+1027,Xiaomi Mobiles 1027,Mobiles & Tablets,Xiaomi,14839.36,17160.0
+1028,Samsung Mobiles 1028,Mobiles & Tablets,Samsung,10173.73,11020.0
+1029,Samsung Mobiles 1029,Mobiles & Tablets,Samsung,3254.78,3520.0
+1030,Infinix Mobiles 1030,Mobiles & Tablets,Infinix,28262.42,31190.0
+1031,Oppo Mobiles 1031,Mobiles & Tablets,Oppo,13785.61,14640.0
+1032,Samsung Mobiles 1032,Mobiles & Tablets,Samsung,7702.26,8600.0
+1033,Realme Mobiles 1033,Mobiles & Tablets,Realme,12562.98,13870.0
+1034,Realme Mobiles 1034,Mobiles & Tablets,Realme,4073.55,4530.0
+1035,Xiaomi Mobiles 1035,Mobiles & Tablets,Xiaomi,36795.02,42300.0
+1036,Apple Mobiles 1036,Mobiles & Tablets,Apple,49890.55,53470.0
+1037,Xiaomi Mobiles 1037,Mobiles & Tablets,Xiaomi,3556.01,4110.0
+1038,Infinix Mobiles 1038,Mobiles & Tablets,Infinix,8380.46,9390.0
+1039,HP Electronics 1039,Electronics & Laptops,HP,27633.04,30330.0
+1040,LG Electronics 1040,Electronics & Laptops,LG,20874.55,22950.0
+1041,Sony Electronics 1041,Electronics & Laptops,Sony,50255.7,57120.0
+1042,HP Electronics 1042,Electronics & Laptops,HP,9733.48,10640.0
+1043,Dell Electronics 1043,Electronics & Laptops,Dell,,26160.0
+1044,HP Electronics 1044,Electronics & Laptops,HP,39474.64,44350.0
+1045,Asus Electronics 1045,Electronics & Laptops,Asus,7674.88,8350.0
+1046,LG Electronics 1046,Electronics & Laptops,LG,23970.99,27220.0
+1047,Sony Electronics 1047,Electronics & Laptops,Sony,13891.59,16140.0
+1048,Dell Electronics 1048,Electronics & Laptops,Dell,35905.96,39400.0
+1049,HP Electronics 1049,Electronics & Laptops,HP,6464.45,7090.0
+1050,HP Electronics 1050,Electronics & Laptops,HP,23451.55,26640.0
+1051,Lenovo Electronics 1051,Electronics & Laptops,Lenovo,42679.21,49270.0
+1052,Dell Electronics 1052,Electronics & Laptops,Dell,24993.17,28090.0
+1053,Defacto Fashion 1053,Fashion,Defacto,1516.64,3140.0
+1054,Defacto Fashion 1054,Fashion,Defacto,715.03,1580.0
+1055,Defacto Fashion 1055,Fashion,Defacto,974.23,1790.0
+1056,LC Waikiki Fashion 1056,fashion,LC Waikiki,1201.74,2610.0
+1057,LC Waikiki Fashion 1057,Fashion,LC Waikiki,225.03,440.0
+1058,Concrete Fashion 1058,Fashion,Concrete,819.88,1390.0
+1059,LC Waikiki Fashion 1059,Fashion,LC Waikiki,754.73,1660.0
+1060,Concrete Fashion 1060,Fashion,Concrete,1476.62,2310.0
+1061,Dejavu Fashion 1061,Fashion,Dejavu,253.37,620.0
+1062,Defacto Fashion 1062,fashion,Defacto,954.62,1540.0
+1063,Concrete Fashion 1063,Fashion,Concrete,656.26,1230.0
+1064,LC Waikiki Fashion 1064,Fashion,LC Waikiki,419.0,740.0
+1065,Local Brand Fashion 1065,Fashion,Local Brand,167.68,330.0
+1066,Adidas Fashion 1066,fashion,Adidas,262.03,630.0
+1067,Adidas Fashion 1067,Fashion,Adidas,2008.25,3180.0
+1068,Adidas Fashion 1068,Fashion,Adidas,267.54,440.0
+1069,Adidas Fashion 1069,Fashion,Adidas,152.03,340.0
+1070,LC Waikiki Fashion 1070,Fashion,LC Waikiki,310.56,660.0
+1071,LC Waikiki Fashion 1071,Fashion,LC Waikiki,155.2,330.0
+1072,Adidas Fashion 1072,Fashion,Adidas,206.6,510.0
+1073,Local Brand Fashion 1073,Fashion,Local Brand,1621.35,2790.0
+1074,Dejavu Fashion 1074,Fashion,Dejavu,269.81,580.0
+1075,LC Waikiki Fashion 1075,Fashion,LC Waikiki,737.21,1170.0
+1076,Dejavu Fashion 1076,Fashion,Dejavu,267.72,470.0
+1077,L'Oreal Beauty 1077,Beauty & Care,L'Oreal,50.71,100.0
+1078,Eva Beauty 1078,Beauty & Care,Eva,265.36,390.0
+1079,Beesline Beauty 1079,Beauty & Care,Beesline,187.62,290.0
+1080,Beesline Beauty 1080,Beauty & Care,Beesline,,430.0
+1081,Garnier Beauty 1081,Beauty & Care,Garnier,343.76,530.0
+1082,L'Oreal Beauty 1082,Beauty & Care,L'Oreal,209.33,330.0
+1083,Eva Beauty 1083,Beauty & Care,Eva,774.71,1300.0
+1084,Nivea Beauty 1084,beauty & care,Nivea,69.25,110.0
+1085,Dove Beauty 1085,Beauty & Care,Dove,101.17,160.0
+1086,Beesline Beauty 1086,Beauty & Care,Beesline,110.6,200.0
+1087,Nivea Beauty 1087,beauty & care,Nivea,550.72,840.0
+1088,Dove Beauty 1088,Beauty & Care,Dove,317.22,550.0
+1089,Beesline Beauty 1089,Beauty & Care,Beesline,64.88,120.0
+1090,L'Oreal Beauty 1090,Beauty & Care,L'Oreal,446.06,750.0
+1091,Juhayna Groceries 1091,Groceries,Juhayna,59.61,65.0
+1092,Edita Groceries 1092,Groceries,Edita,162.13,178.0
+1093,Domty Groceries 1093,Groceries,Domty,743.72,821.0
+1094,Domty Groceries 1094,Groceries,Domty,131.36,164.0
+1095,Domty Groceries 1095,Groceries,Domty,526.81,585.0
+1096,Juhayna Groceries 1096,Groceries,Juhayna,17.01,21.0
+1097,Rashidi Groceries 1097,Groceries,Rashidi,36.35,43.0
+1098,Aashan Groceries 1098,Groceries,Aashan,472.06,538.0
+1099,Edita Groceries 1099,Groceries,Edita,141.39,175.0
+1100,Rashidi Groceries 1100,groceries,Rashidi,109.18,128.0
+1101,Rashidi Groceries 1101,Groceries,Rashidi,64.93,81.0
+1102,Lipton Groceries 1102,Groceries,Lipton,53.77,62.0
+1103,Domty Groceries 1103,Groceries,Domty,218.82,265.0
+1104,Lipton Groceries 1104,Groceries,Lipton,71.67,80.0
+1105,Domty Groceries 1105,Groceries,Domty,90.11,105.0
+1106,Juhayna Groceries 1106,Groceries,Juhayna,313.74,385.0
+1107,Juhayna Groceries 1107,Groceries,Juhayna,626.65,733.0
+1108,Juhayna Groceries 1108,Groceries,Juhayna,709.77,879.0
+1109,Aashan Groceries 1109,Groceries,Aashan,101.61,127.0
+1110,Aashan Groceries 1110,Groceries,Aashan,29.52,34.0
