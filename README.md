@@ -2,10 +2,9 @@ Egypt Retail — Key Insights & Recommendations
 
 Data: orders from Jan 2024 to Dec 2025. Net Revenue = delivered orders only, after discount. Profit = Net Revenue − unit cost (cost is missing for 3 products, so profit is slightly overstated).
 
-English
 Key numbers
-Net Revenue	Profit	Profit Margin	AOV	Total Tickets	Avg CSAT
-690.07M EGP	278.29M EGP	40.33%	19.72K EGP	7,906	3.13 / 5
+Net Revenue	     Profit	       Profit Margin	      AOV	       TotalTickets  	  Avg CSAT
+690.07M EGP	    278.29M EGP	       40.33%	       19.72K EGP	     7,906	        3.13 / 5
 Insights
 
 1. Sales grew fast. Net revenue was 281.9M in 2024 and 408.2M in 2025 (+44.8%). Monthly revenue went from 17.0M (Jan 2024) to 40.5M (Dec 2025).
@@ -41,9 +40,11 @@ Set a 24-hour support target. Tickets solved after 24 hours have CSAT 2.72 or lo
 Grow the high-margin categories. Fashion and Beauty have about 60% margin but only 7.8% of revenue, so test more marketing for them. In Fashion, reduce returns (12.1%) with size guides and better photos. Review price and cost for Mobiles & Tablets: each 1 point of margin there is about 2.5M EGP.
 Do not depend on one ad platform. Facebook + Instagram bring 53.9% of revenue. Test a referral program (9.3% today), and measure the cost per customer before scaling (this data has no marketing cost).
 Fix the data at the source. Missing unit cost for products 1013, 1043 and 1080, negative quantities and shipping fees, wrong date formats, signup dates after the order date (20% of rows), and Open/Escalated tickets that have resolution data.
-العربي
+
+
+
 الأرقام الأساسية
-صافي الإيراد	الربح	هامش الربح	متوسط قيمة الأوردر	عدد التذاكر	متوسط CSAT
+صافي الإيراد	الربح	هامش الربح	متوسط   قيمة الأوردر	عدد التذاكر	متوسط CSAT
 690.07 مليون جنيه	278.29 مليون جنيه	40.33%	19.72 ألف جنيه	7,906	3.13 من 5
 
 التعريفات: صافي الإيراد = الأوردرات المتسلّمة بس بعد الخصم. الربح = صافي الإيراد − تكلفة الوحدة (التكلفة ناقصة لـ 3 منتجات، فالربح مبالغ فيه شوية).
