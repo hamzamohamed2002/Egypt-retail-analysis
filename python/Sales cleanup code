@@ -1,0 +1,500 @@
+import pandas as pd
+import numpy as np
+from sqlalchemy import create_engine
+
+connection_string = (
+    r"mssql+pyodbc://@localhost\SQLEXPRESS/EcommerceDB"
+    "?driver=ODBC+Driver+18+for+SQL+Server"
+    "&trusted_connection=yes"
+    "&TrustServerCertificate=yes"
+)
+engine = create_engine(connection_string)
+
+df_sales = pd.read_sql("SELECT * FROM dbo.vw_sales", engine)
+
+# print(df_sales.shape)
+
+
+#  ______________________________Cleaning and Preprocessing Steps______________________________
+
+sales = df_sales.copy()
+# sales.info()
+# print(sales.isnull().sum())
+
+#  3   quantity             74775 non-null  str
+#  4   unit_price_egp       74756 non-null  str
+#  7   delay_days           75156 non-null  str
+#  8   delivery_date        68934 non-null  str
+#  9   discount_pct         74433 non-null  str
+#  10  order_date           75156 non-null  str
+#  13  promised_days        75156 non-null  str
+#  16  shipping_fee_egp     75156 non-null  str
+#  20  unit_cost_egp        73428 non-null  str
+#  21  list_price_egp       75156 non-null  str
+#  23  age                  72423 non-null  str
+#  26  signup_date          75156 non-null  str
+
+# _________changing the data types of the columns to their appropriate types___________
+
+sales["quantity"] = pd.to_numeric(sales["quantity"], errors="coerce").astype("Int64")
+sales["delay_days"] = pd.to_numeric(sales["delay_days"], errors="coerce").astype(
+    "Int64"
+)
+sales["age"] = pd.to_numeric(sales["age"], errors="coerce").astype("Int64")
+sales["promised_days"] = pd.to_numeric(sales["promised_days"], errors="coerce").astype(
+    "Int64"
+)
+
+sales["unit_price_egp"] = (
+    sales["unit_price_egp"]
+    .str.replace(",", "", regex=False)
+    .str.replace("EGP", "", regex=False)
+    .str.strip()
+    .astype(np.float64)
+)
+sales["discount_pct"] = pd.to_numeric(sales["discount_pct"], errors="coerce").astype(
+    np.float64
+)
+sales["shipping_fee_egp"] = sales["shipping_fee_egp"].astype(np.float64)
+sales["unit_cost_egp"] = sales["unit_cost_egp"].astype(np.float64)
+sales["list_price_egp"] = sales["list_price_egp"].astype(np.float64)
+
+
+def parse_dates(col):
+    out = pd.to_datetime(col, format="%Y-%m-%d", errors="coerce")
+    out = out.fillna(pd.to_datetime(col, format="%d/%m/%Y", errors="coerce"))
+    out = out.fillna(pd.to_datetime(col, format="%d-%b-%Y", errors="coerce"))
+    out = out.fillna(pd.to_datetime(col, format="%m-%d-%Y", errors="coerce"))
+    return out
+
+
+sales["delivery_date"] = parse_dates(sales["delivery_date"])
+sales["order_date"] = parse_dates(sales["order_date"])
+sales["signup_date"] = parse_dates(sales["signup_date"])
+
+# print(sales.dtypes)
+# print(sales["order_date"].head(10))
+# print(sales["order_date"].dtype)
+# _____________ Cleaning different values ___________
+# print(sales["gender"].value_counts(dropna=False))
+
+# Male      31148
+# Female    28868
+# female     3696
+# male       3208
+# F          2170
+# M          2121
+# MALE       2118
+# FEMALE     1827
+
+sales["gender"] = (
+    sales["gender"]
+    .str.strip()
+    .replace(
+        {
+            "M": "Male",
+            "male": "Male",
+            "MALE": "Male",
+            "F": "Female",
+            "female": "Female",
+            "FEMALE": "Female",
+        }
+    )
+)
+
+# print(sales["payment_method"].value_counts(dropna=False))
+# Cash on Delivery       27035
+# cash on delivery        2669
+# COD                     2578
+# Cash On Delivery        2462
+# Credit/Debit Card       9330
+# credit card             1000
+# Card                     817
+# Visa                     887
+# Vodafone Cash           8382
+# VF Cash                 1076
+# vodafone cash           1038
+# InstaPay                5340
+# insta pay                668
+# Instapay                 659
+# Installments (valU)     4828
+# valU                     687
+# Installment              639
+# Fawry                   4056
+# FAWRY                    531
+# fawry                    474
+
+sales["payment_method"] = (
+    sales["payment_method"]
+    .str.strip()
+    .replace(
+        {
+            "cash on delivery": "Cash on Delivery",
+            "Cash On Delivery": "Cash on Delivery",
+            "COD": "Cash on Delivery",
+            "credit card": "Credit/Debit Card",
+            "Card": "Credit/Debit Card",
+            "Visa": "Credit/Debit Card",
+            "VF Cash": "Vodafone Cash",
+            "vodafone cash": "Vodafone Cash",
+            "insta pay": "InstaPay",
+            "Instapay": "InstaPay",
+            "valU": "Installments (valU)",
+            "Installment": "Installments (valU)",
+            "FAWRY": "Fawry",
+            "fawry": "Fawry",
+        }
+    )
+)
+
+# print(sales["order_status"].value_counts(dropna=False))
+# Delivered     53861
+# delivered      3827
+# DELIVERED      3192
+# Delivered      2554
+# Cancelled      5327
+# cancelled       384
+# CANCELLED       282
+# Cancelled       229
+# Returned       4679
+# returned        335
+# RETURNED        271
+# Returned        215
+sales["order_status"] = (
+    sales["order_status"]
+    .str.strip()
+    .replace(
+        {
+            "delivered": "Delivered",
+            "DELIVERED": "Delivered",
+            "cancelled": "Cancelled",
+            "CANCELLED": "Cancelled",
+            "returned": "Returned",
+            "RETURNED": "Returned",
+        }
+    )
+)
+
+# print(sales["age"].value_counts(dropna=False))
+sales["age"] = sales["age"].replace(0, np.nan)
+
+# print(sales["category"].value_counts(dropna=False))
+# category
+# Fashion                 18223
+# fashion                   2615
+# Groceries                14167
+# groceries                  742
+# Mobiles & Tablets        12253
+# Home Appliances          10354
+# home appliances           1163
+# Beauty & Care             8538
+# beauty & care             1447
+# Electronics & Laptops     5654
+
+sales["category"] = sales["category"].str.strip().str.title()
+
+# print(sales["sales_channel"].value_counts(dropna=False))
+# Mobile App    31155
+# WhatsApp      12948
+# Website       21185
+# Branch         9868
+
+# print(sales["acquisition_channel"].value_counts(dropna=False))
+# Facebook     24048
+# Instagram    16544
+# Google       11101
+# TikTok       10337
+# Referral      7005
+# Walk-in       6121
+
+# print(sales["city"].value_counts(dropna=False))
+# Cairo          10190
+# Giza            7428
+# giza            1492
+# Alexandria      5003
+# Sharqia         4439
+# Dakahlia        4171
+# Qalyubia        3543
+# Gharbia         3379
+# Monufia         2632
+# Beheira         2535
+# Assiut          2221
+# Minya           1771
+# Suez            1596
+# Al Qahira       1500
+# giza            1492
+# Beni Suef       1450
+# Sohag           1381
+# Cairo           1358
+# NaN             1283
+# cairo           1264
+# Port Said       1175
+# Ismailia        1172
+# Sharkia         1103
+# alexandria      1069
+# Alexandria      1059
+# Qalyubiyah      1033
+# CAIRO           1031
+# Fayoum          1020
+# Gizah           1003
+# GIZA             816
+# Alex             776
+# Red Sea          724
+# Qena             721
+# Daqahliya        589
+# Qalyoubia        566
+# Luxor            541
+# Aswan            468
+# Mansoura         463
+# Minufiyah        449
+# monufia          379
+# Menofia          363
+
+sales["city"] = (
+    sales["city"]
+    .str.strip()
+    .str.title()
+    .replace(
+        {
+            "Gizah": "Giza",
+            "Al Qahira": "Cairo",
+            "Alex": "Alexandria",
+            "Sharkia": "Sharqia",
+            "Qalyoubia": "Qalyubia",
+            "Qalyubiyah": "Qalyubia",
+            "Daqahliya": "Dakahlia",
+            "Dakahliya": "Dakahlia",
+            "Mansoura": "Dakahlia",
+            "Minufiyah": "Monufia",
+            "Menofia": "Monufia",
+        }
+    )
+)
+
+# print(sales["shipping_city"].value_counts(dropna=False))
+# Cairo          10038
+# Giza            6996
+# Alexandria      5284
+# Sharqia         4341
+# Dakahlia        3708
+# Qalyubia        3539
+# Gharbia         3368
+# Monufia         2565
+# Beheira         2525
+# Assiut          2187
+# Minya           1767
+# Suez            1508
+# Beni Suef       1460
+# cairo           1433
+# Sohag           1391
+# CAIRO           1376
+# Al Qahira       1368
+# Cairo           1367
+# Port Said       1259
+# Gizah           1228
+# giza            1219
+# GIZA            1210
+# Ismailia        1205
+# NaN             1171
+# Sharkia         1110
+# Fayoum          1060
+# Alex             949
+# alexandria       929
+# Alexandria       851
+# Daqahliya        780
+# Mansoura         773
+# Qalyubiyah       772
+# Qena             724
+# Red Sea          713
+# Qalyoubia        693
+# Luxor            565
+# Aswan            487
+# Menofia          426
+# monufia          421
+# Minufiyah        390
+sales["shipping_city"] = (
+    sales["shipping_city"]
+    .str.strip()
+    .str.title()
+    .replace(
+        {
+            "Gizah": "Giza",
+            "Al Qahira": "Cairo",
+            "Alex": "Alexandria",
+            "Sharkia": "Sharqia",
+            "Qalyoubia": "Qalyubia",
+            "Qalyubiyah": "Qalyubia",
+            "Daqahliya": "Dakahlia",
+            "Dakahliya": "Dakahlia",
+            "Mansoura": "Dakahlia",
+            "Minufiyah": "Monufia",
+            "Menofia": "Monufia",
+        }
+    )
+)
+
+# ____________________________Cleaning Duplicates______________________________
+
+# print(sales.duplicated().sum())
+
+#  ___________________________Cleaning NaN Values______________________________
+
+# print(sales.isnull().sum())
+# quantity                 381   don't do anything
+# unit_price_egp           400   don't do anything
+# coupon_code            65637   done
+# delivery_date           6222   don't do anything
+# discount_pct             723   done
+# shipping_city           1171   don't do anything
+# unit_cost_egp           1728   A 3 product with 0 unit cost is a nan value so we don't do anything
+# age                     2947   don't do anything
+# city                    1283   don't do anything
+sales["coupon_code"] = sales["coupon_code"].fillna("No Coupon")
+# print(sales["coupon_code"].value_counts(dropna=False))
+# No Coupon    65637
+# WELCOME10     4232
+# SUMMER15      2636
+# RAMADAN24     1725
+# EID25          589
+# BF50           337
+
+# print(sales["discount_pct"].value_counts(dropna=False))
+# 0.0     65002
+# 10.0     5899
+# 15.0     2613
+# NaN       723
+# 12.0      583
+# 30.0      336
+# known = sales[sales["discount_pct"].notna()]
+# check = known.groupby("coupon_code")["discount_pct"].agg(["nunique", "unique"])
+# print(check)
+discount_map = {
+    "BF50": 30.0,
+    "EID25": 12.0,
+    "No Coupon": 0.0,
+    "RAMADAN24": 10.0,
+    "SUMMER15": 15.0,
+    "WELCOME10": 10.0,
+}
+sales["discount_pct"] = sales["discount_pct"].fillna(
+    sales["coupon_code"].map(discount_map)
+)
+# print(sales["discount_pct"].isna().sum())
+# print(sales["discount_pct"].value_counts())
+
+check = sales.groupby("product_id")["unit_cost_egp"].agg(["nunique", "count"])
+# print(check["nunique"].value_counts())
+# print(check[check["nunique"] == 0])
+
+# ______________________ Cleaning wrong values ______________________
+
+# print(sales["quantity"].value_counts(dropna=False))
+# quantity
+# 1       55649
+# 2       10717
+# 3        4937
+# 4        2962
+# <NA>      381
+# -1        279     translate to 1
+# 0         231     translate to NAN
+
+sales["quantity"] = sales["quantity"].abs().replace({0: np.nan})
+# print(sales["quantity"].value_counts(dropna=False))
+
+# print(sales["shipping_fee_egp"].value_counts(dropna=False))
+# shipping_fee_egp
+#  0.0     63206
+#  60.0     5039
+#  35.0     5010
+#  85.0     1660
+# -35.0      241   translate to 35.0
+sales["shipping_fee_egp"] = sales["shipping_fee_egp"].abs()
+# print(sales["shipping_fee_egp"].value_counts(dropna=False))
+
+# print(sales["delay_days"].value_counts(dropna=False))
+# 0     31214
+# 1     21201
+# 2     14820
+# 3      5987
+# 4      1398
+# -3      295
+# 5       211
+# 6        29
+# 7         1
+td_sales = sales["delivery_date"] - sales["order_date"]
+td_sales = td_sales.dt.days
+check = td_sales.value_counts(dropna=False)
+# print(check)
+calc_delay = td_sales - sales["promised_days"]
+# print(calc_delay.value_counts(dropna=False))
+
+sales["delay_days"] = calc_delay.astype("Int64")
+# print(sales["delay_days"].value_counts(dropna=False))
+
+# ____________________fix unit_price_egp outliers____________________
+sales["price_ratio"] = sales["unit_price_egp"] / sales["list_price_egp"]
+# print(sales["price_ratio"].describe().sort_values())
+# min          0.970000
+# 25%          1.272064
+# 50%          1.421137
+# 75%          1.573977
+# mean         1.862304
+# std          7.954417
+# max        175.323636
+# count    74756.000000
+
+# print(sales["price_ratio"].nlargest(10))
+# 73301    175.323636
+# 75127    174.661290
+# 73951    174.007547
+# 69369    173.451613
+# 72826    173.254909
+# 68139    173.247925
+# 73001    172.968739
+# 74917    172.945455
+# 73170    172.638961
+# 68131    172.627907
+
+# print(sales["price_ratio"].nlargest(300).tail(10))
+# 74846    1.768460
+# 71786    1.768387
+# 73772    1.768370
+# 71962    1.768364
+# 73149    1.768355
+# 74246    1.768345
+# 73555    1.768267
+# 72452    1.768232
+# 74730    1.768200
+# 73925    1.768163
+
+# print((sales["price_ratio"] > 10).sum())
+# 243
+
+outliers = sales[sales["price_ratio"] > 5]
+sales.loc[outliers.index, "unit_price_egp"] = float("nan")
+# print(len(outliers))
+# print(sales["unit_price_egp"].isna().sum())
+# 243
+# 643
+sales = sales.drop(columns=["price_ratio"])
+# print(sales.columns.tolist())
+
+
+# print(sales.isnull().sum())
+# print(sales.duplicated().sum())
+# print(sales.dtypes)
+# print(sales.shape)
+# print(sales.head(10))
+
+# __________________Export Date to csv________________
+
+# sales.to_csv(
+#     r"D:/Data analsys/Portfolio/Egypt Retail/Final View/sales_cleaned.csv",
+#     index=False,
+#     encoding="utf-8-sig",
+# )
+# print(
+#     pd.read_csv(
+#         r"D:/Data analsys/Portfolio/Egypt Retail/Final View/sales_cleaned.csv"
+#     ).shape
+# )
