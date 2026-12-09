@@ -91,7 +91,7 @@ SQL Server (T-SQL, CTEs, window functions) · Python (pandas, NumPy, SQLAlchemy)
 ## Repository structure
 
 ```
-├── Data/           # cleaned CSV files
+├── Data/           # CSV files
 ├── images/         # dashboard screenshots (sales_page.png, support_page.png)
 ├── python/         # cleaning scripts (sales and support)
 ├── sql/            # profiling and views
