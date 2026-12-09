@@ -74,7 +74,7 @@ All relationships are one-to-many. `Orders` connects sales and support, so one f
 - **Margins:** Fashion (61%) and Beauty (58%) have the best margins but only 7.8% of revenue.
 - **Lost revenue:** about **15% of order value** (120M EGP) is cancelled or returned.
 - **Cash on Delivery** has the highest cancellation rate: it is 46% of orders but **73% of cancellations** (13.2% cancelled vs about 4% for other payment methods).
-- **- **Late delivery:** a 1-day delay does not raise ticket volume, but orders delayed 2+ days have about **4× more tickets** per 100 orders (38–40 vs 9), and CSAT keeps falling (3.5 with no delay → 3.2 at 1 day → 2.4 at 5 days).
+- **- **Late delivery:** - A 1-day delay does not raise ticket volume (about 9.2 tickets per 100 orders at 0 and 1 day), but CSAT already drops from 3.52 to 3.23. From 2 days it is **38–40 per 100 orders (4×)**, and CSAT keeps falling to 2.42 (5 days).5 days).
 - **Support speed:** faster resolution is linked to higher CSAT (3.64 within 12 hours, 1.79 after 48 hours). Harder tickets probably take longer, so this is a link, not proof.
 
 ## Recommendations
@@ -111,8 +111,7 @@ SQL Server (T-SQL, CTEs, window functions) · Python (pandas, NumPy, SQLAlchemy)
 - بنيت موديل Star Schema و22 Measure بـ DAX، وداشبورد من صفحتين: **المبيعات** و**خدمة العملاء**.
 - المبيعات زادت **44.8%**، و3 فئات بس بتجيب **91%** من الإيراد.
 - الدفع عند الاستلام عنده أعلى نسبة إلغاء: **73%** من الإلغاءات.
-- الأوردرات المتأخرة يومين أو أكتر عندها تقريبًا **4 أضعاف** التذاكر لكل 100 أوردر، ورضا العميل أقل.
-- **ملاحظة:** الربح والهامش مبالغ فيهم شوية لأن تكلفة 3 منتجات ناقصة وبتتحسب بصفر (الهامش 38.8% على الصفوف اللي فيها السعر والتكلفة معروفين، مقابل 40.33% على الداشبورد).
+- التأخير يوم واحد مش بيزوّد التذاكر (حوالي 9.2 تذكرة لكل 100 أوردر عند 0 ويوم)، لكن الـ CSAT بينزل من 3.52 لـ 3.23. من يومين بتبقى **38–40 لكل 100 أوردر (4 أضعاف)**، والـ CSAT بيفضل ينزل لحد 2.42 (5 أيام).- **ملاحظة:** الربح والهامش مبالغ فيهم شوية لأن تكلفة 3 منتجات ناقصة وبتتحسب بصفر (الهامش 38.8% على الصفوف اللي فيها السعر والتكلفة معروفين، مقابل 40.33% على الداشبورد).
 
 
 </div>
