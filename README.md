@@ -74,7 +74,7 @@ All relationships are one-to-many. `Orders` connects sales and support, so one f
 - **Margins:** Fashion (61%) and Beauty (58%) have the best margins but only 7.8% of revenue.
 - **Lost revenue:** about **15% of order value** (120M EGP) is cancelled or returned.
 - **Cash on Delivery** has the highest cancellation rate: it is 46% of orders but **73% of cancellations** (13.2% cancelled vs about 4% for other payment methods).
-- **Late delivery:** a 1-day delay shows no change, but orders delayed 2+ days have about **4× more tickets** per 100 orders (38–40 vs 9) and lower CSAT (3.5 with no delay → 2.4 at 5 days).
+- **- **Late delivery:** a 1-day delay does not raise ticket volume, but orders delayed 2+ days have about **4× more tickets** per 100 orders (38–40 vs 9), and CSAT keeps falling (3.5 with no delay → 3.2 at 1 day → 2.4 at 5 days).
 - **Support speed:** faster resolution is linked to higher CSAT (3.64 within 12 hours, 1.79 after 48 hours). Harder tickets probably take longer, so this is a link, not proof.
 
 ## Recommendations
